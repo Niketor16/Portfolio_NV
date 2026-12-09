@@ -39,7 +39,7 @@ a{color:inherit;text-decoration:none}
 header{position:sticky;top:0;z-index:10;background:var(--bg);border-bottom:1px solid var(--line)}
 .bar{max-width:1200px;margin:0 auto;padding:16px 24px;display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:16px}
 .brand{display:flex;align-items:center;gap:16px}
-.logo{width:56px;height:56px;border-radius:50%;font-size:10px}
+.logo{width:56px;height:56px;border-radius:50%;font-size:10px;object-fit:cover;flex:none;display:block}
 .brand .h2{font-size:28px}
 .brand small{display:block;font-size:13px;letter-spacing:.2em;text-transform:uppercase;color:var(--muted);margin-top:4px}
 nav{display:flex;flex-wrap:wrap;gap:32px;font-size:14px;letter-spacing:.14em;text-transform:uppercase;font-weight:500}
@@ -76,6 +76,8 @@ nav a:hover{color:var(--text)}
 /* bigger 1:2 cards, about 3 visible at a time; the rest scroll */
 .strip{scroll-snap-type:x mandatory}
 .strip > .proj{flex:0 0 calc((100% - 32px) / 3.2);height:auto;aspect-ratio:1/2;scroll-snap-align:start}
+/* wide, low cards (landscape key art) */
+.strip > .proj{flex-basis:calc((100% - 16px) / 1.7);aspect-ratio:1851/1023}
 /* room inside the scroller so the hover pop-out isn't clipped */
 .strip{padding:24px 12px;margin-inline:-12px;scroll-padding-inline:12px}
 /* work-in-progress cards: big diagonal label across the card */
@@ -90,7 +92,7 @@ nav a:hover{color:var(--text)}
 .proj.has-info .proj-img{transition:transform .5s ease,filter .35s ease}
 .proj.has-info:hover .proj-img,.proj.has-info:focus-visible .proj-img{filter:brightness(.4)}
 .proj.has-info:hover .proj-info,.proj.has-info:focus-visible .proj-info{max-height:160px;opacity:1;transform:none;margin-top:14px}
-.wip-label{position:relative;display:block;transform:rotate(-45deg);font-family:'Barlow Condensed',sans-serif;font-weight:700;font-size:56cqw;line-height:1;letter-spacing:.04em;color:var(--line-2);white-space:nowrap}
+.wip-label{position:relative;display:block;transform:rotate(-45deg);font-family:'Barlow Condensed',sans-serif;font-weight:700;font-size:min(56cqw,52cqh);line-height:1;letter-spacing:.04em;color:var(--line-2);white-space:nowrap}
 .hint{font-size:13px;letter-spacing:.14em;text-transform:uppercase;color:var(--faint);margin-top:12px}
 .sq{aspect-ratio:1/1}
 .g5 > .proj{height:auto;aspect-ratio:1/1}
@@ -166,6 +168,7 @@ footer a{letter-spacing:.14em;text-transform:uppercase}
   .proj-title{font-size:26px;left:16px;bottom:14px}
   .strip{margin-top:16px}
   .strip > .proj{flex-basis:calc((100% - 16px) / 1.4)}
+  .strip > .proj{flex-basis:calc(100% - 40px)}
   .about .quote{font-size:30px}
   .job{padding:24px}
   .job .h2{font-size:28px}
@@ -180,7 +183,7 @@ footer a{letter-spacing:.14em;text-transform:uppercase}
 <header>
   <div class="bar">
     <a class="brand" href="#top">
-      <div class="ph logo">Logo</div>
+      <img class="logo" src="img/logo.jpg" alt="Nicola Vischi">
       <div><div class="h2">Nicola Vischi</div><small>Junior Level / Narrative Designer</small></div>
     </a>
     <nav aria-label="Main">
@@ -238,7 +241,7 @@ footer a{letter-spacing:.14em;text-transform:uppercase}
       </a>
       <a class="proj has-info" href="porco-rosso.html">
         <div class="proj-img" style="background:var(--panel) url(img/porco-rosso.png) no-repeat center 38%/auto 52%"></div>
-        <div class="proj-body"><span class="proj-title">Pilot's Heaven</span><dl class="proj-info"><div><dt>Year</dt><dd>2026</dd></div><div><dt>Role</dt><dd>Narrative Design</dd></div><div><dt>Engine</dt><dd>UE5</dd></div><div><dt>Team</dt><dd>13</dd></div><div><dt>Duration</dt><dd>3 weeks</dd></div></dl></div>
+        <div class="proj-body"><span class="proj-title">Pilot's Heaven</span><dl class="proj-info"><div><dt>Year</dt><dd>2025</dd></div><div><dt>Role</dt><dd>Narrative Design</dd></div><div><dt>Engine</dt><dd>UE5</dd></div><div><dt>Team</dt><dd>13</dd></div><div><dt>Duration</dt><dd>3 weeks</dd></div></dl></div>
       </a>
       <a class="proj has-info" href="bladerunner-reborn.html">
         <div class="proj-img" style="background-image:url(img/bladerunner-reborn.jpg);background-position:center top"></div>
@@ -254,8 +257,8 @@ footer a{letter-spacing:.14em;text-transform:uppercase}
   <div class="strip">
     <!-- Images: put level-01.jpg ... in img/ -->
     <a class="proj has-info" href="pestilence.html"><div class="proj-img" style="background-image:url(img/pestilence.jpg)"></div><div class="proj-body"><span class="proj-title">Pestilence</span><dl class="proj-info"><div><dt>Year</dt><dd>2026</dd></div><div><dt>Role</dt><dd>Multirole</dd></div><div><dt>Engine</dt><dd>UE5</dd></div><div><dt>Team</dt><dd>Solo</dd></div><div><dt>Duration</dt><dd>3 weeks</dd></div></dl></div></a>
-    <div class="proj"><div class="proj-img" style="background-image:url(img/level-02.jpg)"></div><span class="proj-title">Frozen Spirits</span></div>
-    <div class="proj"><div class="proj-img" style="background-image:url(img/level-03.jpg)"></div><span class="proj-title">Level 03</span></div>
+    <div class="proj wip"><span class="wip-label">WIP</span><span class="proj-title">Abyss</span></div>
+    <div class="proj wip"><span class="wip-label">WIP</span><span class="proj-title">Level 03</span></div>
     <div class="proj wip"><span class="wip-label">WIP</span></div><div class="proj wip"><span class="wip-label">WIP</span></div><div class="proj wip"><span class="wip-label">WIP</span></div><div class="proj wip"><span class="wip-label">WIP</span></div>
   </div>
   <div class="hint">Scroll to see all →</div>
@@ -267,11 +270,11 @@ footer a{letter-spacing:.14em;text-transform:uppercase}
     <h2 class="h2 h-lg">Some student projects</h2>
     <div class="strip">
       <!-- Images: put student-a.jpg ... game-jam.jpg in img/ -->
-      <div class="proj"><div class="proj-img" style="background-image:url(img/student-a.jpg)"></div><span class="proj-title">Thief</span></div>
-      <div class="proj"><div class="proj-img" style="background-image:url(img/student-b.jpg)"></div><span class="proj-title">Indiana Jones: The Great Circle</span></div>
-      <div class="proj"><div class="proj-img" style="background-image:url(img/student-c.jpg)"></div><span class="proj-title">Project C</span></div>
-      <div class="proj"><div class="proj-img" style="background-image:url(img/student-d.jpg)"></div><span class="proj-title">Project D</span></div>
-      <a class="proj" href="#"><div class="proj-img" style="background-image:url(img/game-jam.jpg)"></div><span class="proj-title">Game jam →</span></a>
+      <div class="proj wip"><span class="wip-label">WIP</span><span class="proj-title">Thief</span></div>
+      <div class="proj wip"><span class="wip-label">WIP</span><span class="proj-title">Indiana Jones: The Great Circle</span></div>
+      <div class="proj wip"><span class="wip-label">WIP</span><span class="proj-title">Project C</span></div>
+      <div class="proj wip"><span class="wip-label">WIP</span><span class="proj-title">Project D</span></div>
+      <a class="proj wip" href="#"><span class="wip-label">WIP</span><span class="proj-title">Game jam →</span></a>
     </div>
     <div class="hint">Scroll to see all →</div>
   </div>

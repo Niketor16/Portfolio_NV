@@ -39,7 +39,7 @@ a{color:inherit;text-decoration:none}
 header{position:sticky;top:0;z-index:10;background:var(--bg);border-bottom:1px solid var(--line)}
 .bar{max-width:1200px;margin:0 auto;padding:16px 24px;display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:16px}
 .brand{display:flex;align-items:center;gap:16px}
-.logo{width:56px;height:56px;border-radius:50%;font-size:10px}
+.logo{width:56px;height:56px;border-radius:50%;font-size:10px;object-fit:cover;flex:none;display:block}
 .brand .h2{font-size:28px}
 .brand small{display:block;font-size:13px;letter-spacing:.2em;text-transform:uppercase;color:var(--muted);margin-top:4px}
 nav{display:flex;flex-wrap:wrap;gap:32px;font-size:14px;letter-spacing:.14em;text-transform:uppercase;font-weight:500}
@@ -174,16 +174,18 @@ footer a{letter-spacing:.14em;text-transform:uppercase}
 .p-hero .h-xl{margin-top:16px}
 .p-sub{font-size:20px;color:var(--text-2);margin-top:12px;letter-spacing:.06em;text-transform:uppercase;font-weight:500}
 /* team grid: 4 x 4 squares with a name under each */
-.team{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:32px 24px;margin-top:48px}
-.member{margin:0;min-width:0}
-.member-photo{aspect-ratio:1/1;max-width:100%}
-.member figcaption{margin-top:12px;text-align:center;overflow-wrap:anywhere;display:flex;flex-direction:column;gap:4px}
-.m-name{font-size:15px;font-weight:500;color:var(--text)}
-.m-role{font-size:12px;letter-spacing:.12em;text-transform:uppercase;color:var(--muted)}
-.m-link{display:inline-flex;align-items:center;justify-content:center;align-self:center;width:36px;height:36px;color:var(--muted);border:1px solid var(--line-2);transition:color .2s,border-color .2s}
+.team{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:16px;margin-top:48px}
+.member{margin:0;min-width:0;border:1px solid var(--line-2);border-left:3px solid var(--accent);background:rgba(255,255,255,.02);padding:20px 20px 18px;transition:border-color .2s,background .2s}
+.member:hover{background:rgba(255,255,255,.05)}
+.member figcaption{display:grid;grid-template-columns:1fr auto;grid-template-rows:auto auto;column-gap:12px;row-gap:6px;align-items:center;overflow-wrap:anywhere}
+.m-name{grid-column:1;font-size:19px;font-weight:600;line-height:1.25;color:var(--text)}
+.m-role{grid-column:1;font-size:12px;letter-spacing:.14em;text-transform:uppercase;color:var(--accent)}
+.m-todo{color:var(--muted);opacity:.6}
+.m-link{grid-column:2;grid-row:1 / span 2;display:inline-flex;align-items:center;justify-content:center;width:38px;height:38px;color:var(--muted);border:1px solid var(--line-2);transition:color .2s,border-color .2s}
 .m-link:hover,.m-link:focus-visible{color:var(--accent);border-color:var(--accent)}
 .rule{border-top:1px solid var(--line)}
-@media (max-width:560px){.team{grid-template-columns:repeat(2,minmax(0,1fr));gap:24px 16px;margin-top:28px}}
+@media (max-width:900px){.team{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media (max-width:560px){.team{grid-template-columns:1fr;gap:12px;margin-top:28px}}
 .facts{display:flex;flex-wrap:wrap;gap:12px 32px;margin-top:32px;padding-top:24px;border-top:1px solid var(--line-2)}
 .facts div{min-width:120px}
 .facts dt{font-size:12px;letter-spacing:.16em;text-transform:uppercase;color:var(--muted)}
@@ -227,6 +229,18 @@ footer a{letter-spacing:.14em;text-transform:uppercase}
 .car-track::-webkit-scrollbar{display:none}
 .car-slide{flex:0 0 100%;aspect-ratio:16/9;scroll-snap-align:start}
 .car-doc{display:block;width:100%;height:auto;object-fit:contain;background:#000;border:1px solid var(--line-2)}
+/* document scrollbar */
+.doc-bar{margin-top:20px;display:flex;align-items:center;gap:20px}
+.doc-bar .car-count{margin-top:0;flex:0 0 auto;min-width:64px;text-align:right}
+.doc-range{flex:1;-webkit-appearance:none;appearance:none;height:28px;background:transparent;cursor:pointer;margin:0;padding:0;border:0;box-shadow:none;min-height:0;--p:0%}
+.doc-range:focus{outline:none}
+.doc-range::-webkit-slider-runnable-track{height:6px;background:linear-gradient(90deg,var(--accent) var(--p),var(--line-2) var(--p))}
+.doc-range::-moz-range-track{height:6px;background:var(--line-2)}
+.doc-range::-moz-range-progress{height:6px;background:var(--accent)}
+.doc-range::-webkit-slider-thumb{-webkit-appearance:none;width:22px;height:22px;margin-top:-8px;background:var(--text);border:3px solid var(--accent);border-radius:0;transition:transform .15s}
+.doc-range::-moz-range-thumb{width:16px;height:16px;background:var(--text);border:3px solid var(--accent);border-radius:0}
+.doc-range:hover::-webkit-slider-thumb,.doc-range:focus-visible::-webkit-slider-thumb{transform:scale(1.15)}
+.doc-range:focus-visible{outline:2px solid var(--accent);outline-offset:4px}
 .car-btn{position:absolute;top:50%;transform:translateY(-50%);width:56px;height:56px;display:flex;align-items:center;justify-content:center;background:rgba(13,20,23,.85);color:var(--text);border:1px solid var(--line-2);font-size:22px;cursor:pointer;transition:background .2s,opacity .2s}
 .car-btn:hover{background:var(--accent);color:var(--bg);border-color:var(--accent)}
 .car-btn:disabled{opacity:.25;cursor:default;background:rgba(13,20,23,.85);color:var(--text);border-color:var(--line-2)}
@@ -265,7 +279,7 @@ window.addEventListener('pageshow',toTop);
 <header>
   <div class="bar">
     <a class="brand" href="index.html#top">
-      <div class="ph logo">Logo</div>
+      <img class="logo" src="img/logo.jpg" alt="Nicola Vischi">
       <div><div class="h2">Nicola Vischi</div><small>Junior Level / Narrative Designer</small></div>
     </a>
     <nav aria-label="Main">
@@ -312,33 +326,8 @@ window.addEventListener('pageshow',toTop);
 </section>
 
 <!-- 3. About the concept -->
-<!-- 2b. Team: 16 members. Photo: add style="background:url(img/team-NAME.jpg) center/cover;font-size:0" to a .member-photo LinkedIn: replace href="#" in each .m-link with the profile URL -->
 <section class="alt">
   <div class="wrap">
-    <div class="eyebrow">Team</div>
-    <h2 class="h2 h-lg">The people behind it</h2>
-    <div class="team">
-      <figure class="member"><div class="ph member-photo">Photo</div><figcaption><span class="m-name">Lenny Beauquis</span><a class="m-link" href="https://www.linkedin.com/in/lenny-beauquis-05340a3aa/" target="_blank" rel="noopener" aria-label="Lenny Beauquis on LinkedIn"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="2"/><path d="M8 10v7M8 7v.01M12 17v-4a2 2 0 014 0v4M12 10v7"/></svg></a></figcaption></figure>
-      <figure class="member"><div class="ph member-photo">Photo</div><figcaption><span class="m-name">Sarah Ounali</span><a class="m-link" href="https://www.linkedin.com/in/sarahounali/" target="_blank" rel="noopener" aria-label="Sarah Ounali on LinkedIn"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="2"/><path d="M8 10v7M8 7v.01M12 17v-4a2 2 0 014 0v4M12 10v7"/></svg></a></figcaption></figure>
-      <figure class="member"><div class="ph member-photo">Photo</div><figcaption><span class="m-name">Thibault Merle</span><a class="m-link" href="https://www.linkedin.com/in/thibault-merle-946187311/" target="_blank" rel="noopener" aria-label="Thibault Merle on LinkedIn"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="2"/><path d="M8 10v7M8 7v.01M12 17v-4a2 2 0 014 0v4M12 10v7"/></svg></a></figcaption></figure>
-      <figure class="member"><div class="ph member-photo">Photo</div><figcaption><span class="m-name">Fanny Bernhard</span><a class="m-link" href="https://www.linkedin.com/in/fanny-bernhard/" target="_blank" rel="noopener" aria-label="Fanny Bernhard on LinkedIn"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="2"/><path d="M8 10v7M8 7v.01M12 17v-4a2 2 0 014 0v4M12 10v7"/></svg></a></figcaption></figure>
-      <figure class="member"><div class="ph member-photo">Photo</div><figcaption><span class="m-name">Malo Fougères</span><a class="m-link" href="https://www.linkedin.com/in/malo-fougères-65476938b/" target="_blank" rel="noopener" aria-label="Malo Fougères on LinkedIn"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="2"/><path d="M8 10v7M8 7v.01M12 17v-4a2 2 0 014 0v4M12 10v7"/></svg></a></figcaption></figure>
-      <figure class="member"><div class="ph member-photo">Photo</div><figcaption><span class="m-name">Samuel Augeul-Meunier</span><a class="m-link" href="https://www.linkedin.com/in/samuel-augeul-meunier-0b41a2333/" target="_blank" rel="noopener" aria-label="Samuel Augeul-Meunier on LinkedIn"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="2"/><path d="M8 10v7M8 7v.01M12 17v-4a2 2 0 014 0v4M12 10v7"/></svg></a></figcaption></figure>
-      <figure class="member"><div class="ph member-photo">Photo</div><figcaption><span class="m-name">Nicola Vischi</span><a class="m-link" href="https://www.linkedin.com/in/nicola-vischi-27b385314/" target="_blank" rel="noopener" aria-label="Nicola Vischi on LinkedIn"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="2"/><path d="M8 10v7M8 7v.01M12 17v-4a2 2 0 014 0v4M12 10v7"/></svg></a></figcaption></figure>
-      <figure class="member"><div class="ph member-photo">Photo</div><figcaption><span class="m-name">Vincent Sanchez</span><a class="m-link" href="https://www.linkedin.com/in/vincent-sanchez-50844b375/" target="_blank" rel="noopener" aria-label="Vincent Sanchez on LinkedIn"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="2"/><path d="M8 10v7M8 7v.01M12 17v-4a2 2 0 014 0v4M12 10v7"/></svg></a></figcaption></figure>
-      <figure class="member"><div class="ph member-photo">Photo</div><figcaption><span class="m-name">Romain Nicoghossian</span><a class="m-link" href="https://www.linkedin.com/in/romain-nicoghossian-a39151290/" target="_blank" rel="noopener" aria-label="Romain Nicoghossian on LinkedIn"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="2"/><path d="M8 10v7M8 7v.01M12 17v-4a2 2 0 014 0v4M12 10v7"/></svg></a></figcaption></figure>
-      <figure class="member"><div class="ph member-photo">Photo</div><figcaption><span class="m-name">Lisa Canovas</span><a class="m-link" href="https://www.linkedin.com/in/lisa-canovas-vfx/" target="_blank" rel="noopener" aria-label="Lisa Canovas on LinkedIn"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="2"/><path d="M8 10v7M8 7v.01M12 17v-4a2 2 0 014 0v4M12 10v7"/></svg></a></figcaption></figure>
-      <figure class="member"><div class="ph member-photo">Photo</div><figcaption><span class="m-name">Léa Libert</span><a class="m-link" href="https://www.linkedin.com/in/léa-libert/" target="_blank" rel="noopener" aria-label="Léa Libert on LinkedIn"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="2"/><path d="M8 10v7M8 7v.01M12 17v-4a2 2 0 014 0v4M12 10v7"/></svg></a></figcaption></figure>
-      <figure class="member"><div class="ph member-photo">Photo</div><figcaption><span class="m-name">Théo David</span><a class="m-link" href="https://www.linkedin.com/in/david-theo-ga/" target="_blank" rel="noopener" aria-label="Théo David on LinkedIn"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="2"/><path d="M8 10v7M8 7v.01M12 17v-4a2 2 0 014 0v4M12 10v7"/></svg></a></figcaption></figure>
-      <figure class="member"><div class="ph member-photo">Photo</div><figcaption><span class="m-name">Erwan Rezkallah</span><a class="m-link" href="https://www.linkedin.com/in/erwan-rezkallah/" target="_blank" rel="noopener" aria-label="Erwan Rezkallah on LinkedIn"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="2"/><path d="M8 10v7M8 7v.01M12 17v-4a2 2 0 014 0v4M12 10v7"/></svg></a></figcaption></figure>
-      <figure class="member"><div class="ph member-photo">Photo</div><figcaption><span class="m-name">Flavie Hugonnard-Cotton</span><a class="m-link" href="https://www.linkedin.com/in/flavie-hugonnard-cotton-b57bb6430/" target="_blank" rel="noopener" aria-label="Flavie Hugonnard-Cotton on LinkedIn"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="2"/><path d="M8 10v7M8 7v.01M12 17v-4a2 2 0 014 0v4M12 10v7"/></svg></a></figcaption></figure>
-      <figure class="member"><div class="ph member-photo">Photo</div><figcaption><span class="m-name">Victor Cardineau</span><a class="m-link" href="https://www.linkedin.com/in/victor-cardineau-234735437/" target="_blank" rel="noopener" aria-label="Victor Cardineau on LinkedIn"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="2"/><path d="M8 10v7M8 7v.01M12 17v-4a2 2 0 014 0v4M12 10v7"/></svg></a></figcaption></figure>
-      <figure class="member"><div class="ph member-photo">Photo</div><figcaption><span class="m-name">Hélène Luxemburger</span><a class="m-link" href="https://www.linkedin.com/in/hélène-luxemburger-18229098/" target="_blank" rel="noopener" aria-label="Hélène Luxemburger on LinkedIn"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="2"/><path d="M8 10v7M8 7v.01M12 17v-4a2 2 0 014 0v4M12 10v7"/></svg></a></figcaption></figure>
-    </div>
-  </div>
-</section>
-
-<section class="wrap">
     <div class="eyebrow">About the concept</div>
     <h2 class="h2 h-lg">Where the idea came from</h2>
     <div class="split">
@@ -348,6 +337,7 @@ window.addEventListener('pageshow',toTop);
       </div>
       <img class="step-img step-img-free" src="img/tfd-boss.png" alt="Concept art of the Boss: a giant infected deer with huge antlers, overgrown by plants">
     </div>
+  </div>
 </section>
 
 <!-- 4. Process -->
@@ -408,13 +398,40 @@ window.addEventListener('pageshow',toTop);
   </div>
 </section>
 
+<!-- 2b. Team: 16 members. Photo: add style="background:url(img/team-NAME.jpg) center/cover;font-size:0" to a .member-photo LinkedIn: replace href="#" in each .m-link with the profile URL -->
+<div class="rule"></div>
+<section>
+  <div class="wrap">
+    <div class="eyebrow">Team</div>
+    <h2 class="h2 h-lg">The people behind it</h2>
+    <div class="team">
+      <figure class="member"><figcaption><span class="m-name">Lenny Beauquis</span><span class="m-role">Level Artist</span><a class="m-link" href="https://www.linkedin.com/in/lenny-beauquis-05340a3aa/" target="_blank" rel="noopener" aria-label="Lenny Beauquis on LinkedIn"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="2"/><path d="M8 10v7M8 7v.01M12 17v-4a2 2 0 014 0v4M12 10v7"/></svg></a></figcaption></figure>
+      <figure class="member"><figcaption><span class="m-name">Sarah Ounali</span><span class="m-role">Concept &amp; Key Artist</span><a class="m-link" href="https://www.linkedin.com/in/sarahounali/" target="_blank" rel="noopener" aria-label="Sarah Ounali on LinkedIn"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="2"/><path d="M8 10v7M8 7v.01M12 17v-4a2 2 0 014 0v4M12 10v7"/></svg></a></figcaption></figure>
+      <figure class="member"><figcaption><span class="m-name">Thibault Merle</span><span class="m-role">Game Designer</span><a class="m-link" href="https://www.linkedin.com/in/thibault-merle-946187311/" target="_blank" rel="noopener" aria-label="Thibault Merle on LinkedIn"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="2"/><path d="M8 10v7M8 7v.01M12 17v-4a2 2 0 014 0v4M12 10v7"/></svg></a></figcaption></figure>
+      <figure class="member"><figcaption><span class="m-name">Fanny Bernhard</span><span class="m-role m-todo">[Role]</span><a class="m-link" href="https://www.linkedin.com/in/fanny-bernhard/" target="_blank" rel="noopener" aria-label="Fanny Bernhard on LinkedIn"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="2"/><path d="M8 10v7M8 7v.01M12 17v-4a2 2 0 014 0v4M12 10v7"/></svg></a></figcaption></figure>
+      <figure class="member"><figcaption><span class="m-name">Malo Fougères</span><span class="m-role">Game Designer</span><a class="m-link" href="https://www.linkedin.com/in/malo-fougères-65476938b/" target="_blank" rel="noopener" aria-label="Malo Fougères on LinkedIn"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="2"/><path d="M8 10v7M8 7v.01M12 17v-4a2 2 0 014 0v4M12 10v7"/></svg></a></figcaption></figure>
+      <figure class="member"><figcaption><span class="m-name">Samuel Augeul-Meunier</span><span class="m-role">Character Artist</span><a class="m-link" href="https://www.linkedin.com/in/samuel-augeul-meunier-0b41a2333/" target="_blank" rel="noopener" aria-label="Samuel Augeul-Meunier on LinkedIn"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="2"/><path d="M8 10v7M8 7v.01M12 17v-4a2 2 0 014 0v4M12 10v7"/></svg></a></figcaption></figure>
+      <figure class="member"><figcaption><span class="m-name">Nicola Vischi</span><span class="m-role">Level Designer</span><a class="m-link" href="https://www.linkedin.com/in/nicola-vischi-27b385314/" target="_blank" rel="noopener" aria-label="Nicola Vischi on LinkedIn"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="2"/><path d="M8 10v7M8 7v.01M12 17v-4a2 2 0 014 0v4M12 10v7"/></svg></a></figcaption></figure>
+      <figure class="member"><figcaption><span class="m-name">Vincent Sanchez</span><span class="m-role">Level Artist</span><a class="m-link" href="https://www.linkedin.com/in/vincent-sanchez-50844b375/" target="_blank" rel="noopener" aria-label="Vincent Sanchez on LinkedIn"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="2"/><path d="M8 10v7M8 7v.01M12 17v-4a2 2 0 014 0v4M12 10v7"/></svg></a></figcaption></figure>
+      <figure class="member"><figcaption><span class="m-name">Romain Nicoghossian</span><span class="m-role">Level Designer</span><a class="m-link" href="https://www.linkedin.com/in/romain-nicoghossian-a39151290/" target="_blank" rel="noopener" aria-label="Romain Nicoghossian on LinkedIn"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="2"/><path d="M8 10v7M8 7v.01M12 17v-4a2 2 0 014 0v4M12 10v7"/></svg></a></figcaption></figure>
+      <figure class="member"><figcaption><span class="m-name">Lisa Canovas</span><span class="m-role">Character Artist</span><a class="m-link" href="https://www.linkedin.com/in/lisa-canovas-vfx/" target="_blank" rel="noopener" aria-label="Lisa Canovas on LinkedIn"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="2"/><path d="M8 10v7M8 7v.01M12 17v-4a2 2 0 014 0v4M12 10v7"/></svg></a></figcaption></figure>
+      <figure class="member"><figcaption><span class="m-name">Léa Libert</span><span class="m-role">Concept Artist</span><a class="m-link" href="https://www.linkedin.com/in/léa-libert/" target="_blank" rel="noopener" aria-label="Léa Libert on LinkedIn"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="2"/><path d="M8 10v7M8 7v.01M12 17v-4a2 2 0 014 0v4M12 10v7"/></svg></a></figcaption></figure>
+      <figure class="member"><figcaption><span class="m-name">Théo David</span><span class="m-role">Tech Artist</span><a class="m-link" href="https://www.linkedin.com/in/david-theo-ga/" target="_blank" rel="noopener" aria-label="Théo David on LinkedIn"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="2"/><path d="M8 10v7M8 7v.01M12 17v-4a2 2 0 014 0v4M12 10v7"/></svg></a></figcaption></figure>
+      <figure class="member"><figcaption><span class="m-name">Erwan Rezkallah</span><span class="m-role">Level &amp; Environment Artist</span><a class="m-link" href="https://www.linkedin.com/in/erwan-rezkallah/" target="_blank" rel="noopener" aria-label="Erwan Rezkallah on LinkedIn"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="2"/><path d="M8 10v7M8 7v.01M12 17v-4a2 2 0 014 0v4M12 10v7"/></svg></a></figcaption></figure>
+      <figure class="member"><figcaption><span class="m-name">Flavie Hugonnard-Cotton</span><span class="m-role">Narrative Designer</span><a class="m-link" href="https://www.linkedin.com/in/flavie-hugonnard-cotton-b57bb6430/" target="_blank" rel="noopener" aria-label="Flavie Hugonnard-Cotton on LinkedIn"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="2"/><path d="M8 10v7M8 7v.01M12 17v-4a2 2 0 014 0v4M12 10v7"/></svg></a></figcaption></figure>
+      <figure class="member"><figcaption><span class="m-name">Victor Cardineau</span><span class="m-role">System Designer</span><a class="m-link" href="https://www.linkedin.com/in/victor-cardineau-234735437/" target="_blank" rel="noopener" aria-label="Victor Cardineau on LinkedIn"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="2"/><path d="M8 10v7M8 7v.01M12 17v-4a2 2 0 014 0v4M12 10v7"/></svg></a></figcaption></figure>
+      <figure class="member"><figcaption><span class="m-name">Hélène Luxemburger</span><span class="m-role">Producer</span><a class="m-link" href="https://www.linkedin.com/in/hélène-luxemburger-18229098/" target="_blank" rel="noopener" aria-label="Hélène Luxemburger on LinkedIn"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="2"/><path d="M8 10v7M8 7v.01M12 17v-4a2 2 0 014 0v4M12 10v7"/></svg></a></figcaption></figure>
+    </div>
+  </div>
+</section>
+
 <!-- 5. Production example: one .ph per page of your level design document -->
 <section class="alt">
   <div class="wrap">
     <div class="eyebrow">Production example</div>
     <h2 class="h2 h-lg">Level design document</h2>
     <div class="carousel" aria-roledescription="carousel" aria-label="Level design document pages">
-      <div class="car-track" tabindex="0">
+      <div class="car-track" id="docTrack" tabindex="0">
         <img class="car-slide car-doc" src="img/tfd-ldd/page-01.jpg" alt="Level design document, page 1: Title" loading="lazy">
         <img class="car-slide car-doc" src="img/tfd-ldd/page-02.jpg" alt="Level design document, page 2: Intentions" loading="lazy">
         <img class="car-slide car-doc" src="img/tfd-ldd/page-03.jpg" alt="Level design document, page 3: Level context & scope" loading="lazy">
@@ -436,7 +453,10 @@ window.addEventListener('pageshow',toTop);
       <button class="car-btn car-prev" type="button" aria-label="Previous page">&#8592;</button>
       <button class="car-btn car-next" type="button" aria-label="Next page">&#8594;</button>
     </div>
-    <div class="car-count" aria-live="polite"><span class="car-now">1</span> / <span class="car-total">3</span></div>
+    <div class="doc-bar">
+      <input type="range" id="docRange" class="doc-range" min="1" max="17" value="1" step="1" aria-label="Document page">
+      <div class="car-count" aria-live="polite"><span id="docNow">1</span> / <span id="docTotal">17</span></div>
+    </div>
   </div>
 </section>
 
@@ -458,6 +478,7 @@ window.addEventListener('pageshow',toTop);
 (function(){
   document.querySelectorAll('.carousel').forEach(function(car){
     var track=car.querySelector('.car-track'), slides=track.children;
+    if(track.id==='docTrack') return;
     var prev=car.querySelector('.car-prev'), next=car.querySelector('.car-next');
     var count=car.nextElementSibling && car.nextElementSibling.classList.contains('car-count') ? car.nextElementSibling : null;
     if(count) count.querySelector('.car-total').textContent=slides.length;
@@ -479,6 +500,26 @@ window.addEventListener('pageshow',toTop);
   var v=wrap.querySelector('video'), b=wrap.querySelector('.play-btn');
   b.addEventListener('click',function(){ wrap.classList.add('playing'); v.controls=true; v.play(); });
   v.addEventListener('ended',function(){ wrap.classList.remove('playing'); v.controls=false; v.load(); });
+})();
+</script>
+<script>
+(function(){
+  var track=document.getElementById('docTrack'); if(!track) return;
+  var slides=track.children, range=document.getElementById('docRange'), n=slides.length;
+  var car=track.parentElement, prev=car.querySelector('.car-prev'), next=car.querySelector('.car-next');
+  function go(d){var i=Math.min(n-1,Math.max(0,idx()+d));track.scrollTo({left:i*track.clientWidth});}
+  prev.addEventListener('click',function(){go(-1)});
+  next.addEventListener('click',function(){go(1)});
+  document.getElementById('docTotal').textContent=n; range.max=n;
+  function idx(){return Math.round(track.scrollLeft/track.clientWidth);}
+  function paint(i){prev.disabled=i<=0;next.disabled=i>=n-1;range.value=i+1;range.style.setProperty('--p',(n>1?i/(n-1)*100:0)+'%');document.getElementById('docNow').textContent=i+1;}
+  var dragging=false;
+  range.addEventListener('input',function(){dragging=true;var i=range.value-1;paint(i);track.scrollTo({left:i*track.clientWidth,behavior:'instant'});});
+  range.addEventListener('change',function(){dragging=false;});
+  track.addEventListener('keydown',function(e){var i=idx();if(e.key==='ArrowLeft'){e.preventDefault();track.scrollTo({left:Math.max(0,i-1)*track.clientWidth})}if(e.key==='ArrowRight'){e.preventDefault();track.scrollTo({left:Math.min(n-1,i+1)*track.clientWidth})}});
+  track.addEventListener('scroll',function(){if(!dragging)window.requestAnimationFrame(function(){paint(idx())});});
+  window.addEventListener('resize',function(){paint(idx())});
+  paint(0);
 })();
 </script>
 </body>
